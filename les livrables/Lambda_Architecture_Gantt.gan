@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Architecture Lambda - Traitement Hybride Batch &amp; Streaming" company="ENSA - Université Abdelmalek Essaâdi" webLink="" view-date="2025-09-01" view-index="0" gantt-divider-location="374" resource-divider-location="322" version="3.3.3309" locale="fr_FR">
+    <description><![CDATA[Implémentation d'une Architecture Lambda pour le Traitement Hybride de Données en Modes Batch et Streaming]]></description>
+    <view zooming-state="default:2" id="gantt-chart">
+        <field id="tpd3" name="Nom" width="200" order="0"/>
+        <field id="tpd4" name="Date de début" width="75" order="1"/>
+        <field id="tpd5" name="Date de fin" width="75" order="2"/>
+        <field id="tpd6" name="Durée" width="50" order="3"/>
+        <field id="tpd7" name="Achèvement" width="50" order="4"/>
+        <option id="filter.completedTasks" value="false"/>
+    </view>
+    <view id="resource-table">
+        <field id="0" name="Nom" width="210" order="0"/>
+        <field id="1" name="Rôle" width="86" order="1"/>
+    </view>
+    <!-- S1: 01/09/2025 - 07/09/2025 -->
+    <!-- S2: 08/09/2025 - 14/09/2025 -->
+    <!-- S3: 15/09/2025 - 21/09/2025 -->
+    <!-- S4: 22/09/2025 - 28/09/2025 -->
+    <calendars>
+        <day-types>
+            <day-type id="0"/>
+            <day-type id="1"/>
+            <default-week id="1" name="default" sun="1" mon="0" tue="0" wed="0" thu="0" fri="0" sat="1"/>
+            <only-show-weekends value="false"/>
+            <overriden-day-types/>
+            <days/>
+        </day-types>
+    </calendars>
+    <tasks empty-milestones="true">
+        <!-- Phase 1: Analyse & Planification -->
+        <task id="1" name="Phase 1 : Analyse &amp; Planification" color="#8B0000" meeting="false" start="2025-09-01" duration="7" complete="0" expand="true">
+            <task id="2" name="Analyse du projet et définition des objectifs" color="#FF6B6B" meeting="false" start="2025-09-01" duration="3" complete="0" expand="true">
+                <depend id="3" type="2" difference="0" hardness="Strong"/>
+            </task>
+            <task id="3" name="Rédaction du cahier des charges" color="#FF6B6B" meeting="false" start="2025-09-04" duration="4" complete="0" expand="true">
+                <depend id="4" type="2" difference="0" hardness="Strong"/>
+            </task>
+        </task>
+        <!-- Phase 2: Architecture & Installation -->
+        <task id="4" name="Phase 2 : Architecture &amp; Installation" color="#1A237E" meeting="false" start="2025-09-08" duration="7" complete="0" expand="true">
+            <task id="5" name="Conception de l'Architecture Lambda" color="#5C6BC0" meeting="false" start="2025-09-08" duration="3" complete="0" expand="true">
+                <depend id="6" type="2" difference="0" hardness="Strong"/>
+            </task>
+            <task id="6" name="Installation et configuration de Kafka" color="#5C6BC0" meeting="false" start="2025-09-11" duration="2" complete="0" expand="true">
+                <depend id="7" type="2" difference="0" hardness="Strong"/>
+            </task>
+            <task id="7" name="Installation et configuration de Spark" color="#5C6BC0" meeting="false" start="2025-09-11" duration="4" complete="0" expand="true">
+                <depend id="8" type="2" difference="0" hardness="Strong"/>
+            </task>
+        </task>
+        <!-- Phase 3: Développement -->
+        <task id="8" name="Phase 3 : Développement" color="#1B5E20" meeting="false" start="2025-09-15" duration="7" complete="0" expand="true">
+            <task id="9" name="Développement du Batch Layer" color="#4CAF50" meeting="false" start="2025-09-15" duration="4" complete="0" expand="true">
+                <depend id="11" type="2" difference="0" hardness="Strong"/>
+            </task>
+            <task id="10" name="Développement du Speed Layer (Streaming)" color="#4CAF50" meeting="false" start="2025-09-15" duration="5" complete="0" expand="true">
+                <depend id="11" type="2" difference="0" hardness="Strong"/>
+            </task>
+            <task id="11" name="Mise en place des alertes temps réel" color="#4CAF50" meeting="false" start="2025-09-19" duration="3" complete="0" expand="true">
+                <depend id="12" type="2" difference="0" hardness="Strong"/>
+            </task>
+        </task>
+        <!-- Phase 4: Intégration, Tests & Rapport -->
+        <task id="12" name="Phase 4 : Intégration, Tests &amp; Livraison" color="#4A148C" meeting="false" start="2025-09-22" duration="7" complete="0" expand="true">
+            <task id="13" name="Intégration des couches (Batch + Speed + Serving)" color="#AB47BC" meeting="false" start="2025-09-22" duration="3" complete="0" expand="true">
+                <depend id="14" type="2" difference="0" hardness="Strong"/>
+            </task>
+            <task id="14" name="Tests et validation du système" color="#AB47BC" meeting="false" start="2025-09-25" duration="2" complete="0" expand="true">
+                <depend id="15" type="2" difference="0" hardness="Strong"/>
+            </task>
+            <task id="15" name="Rédaction du rapport final" color="#AB47BC" meeting="false" start="2025-09-22" duration="5" complete="0" expand="true">
+                <depend id="16" type="2" difference="0" hardness="Strong"/>
+            </task>
+            <task id="16" name="Préparation de la présentation" color="#AB47BC" meeting="false" start="2025-09-27" duration="2" complete="0" expand="true"/>
+        </task>
+        <!-- Milestone -->
+        <task id="17" name="🎓 Soutenance finale" color="#F57F17" meeting="true" start="2025-09-29" duration="0" complete="0" expand="true"/>
+    </tasks>
+    <resources>
+        <resource id="0" name="Hidaya El Hichami" function="Default:1" contacts="" phone=""/>
+        <resource id="1" name="Fatima Zahrae El Ouarghi" function="Default:2" contacts="" phone=""/>
+        <resource id="2" name="Hanae Jalloul" function="Default:3" contacts="" phone=""/>
+    </resources>
+    <allocations>
+        <!-- Hidaya: Recherche théorique, documentation, rapport -->
+        <allocation task-id="2" resource-id="0" function="Default:1" responsible="true" load="100"/>
+        <allocation task-id="5" resource-id="0" function="Default:1" responsible="true" load="50"/>
+        <allocation task-id="15" resource-id="0" function="Default:1" responsible="true" load="100"/>
+        <allocation task-id="16" resource-id="0" function="Default:1" responsible="true" load="100"/>
+        <!-- Fatima: Speed Layer, Kafka, Alertes -->
+        <allocation task-id="3" resource-id="1" function="Default:2" responsible="true" load="50"/>
+        <allocation task-id="6" resource-id="1" function="Default:2" responsible="true" load="100"/>
+        <allocation task-id="10" resource-id="1" function="Default:2" responsible="true" load="100"/>
+        <allocation task-id="11" resource-id="1" function="Default:2" responsible="true" load="100"/>
+        <!-- Hanae: Batch Layer, Tests, Intégration -->
+        <allocation task-id="3" resource-id="2" function="Default:3" responsible="true" load="50"/>
+        <allocation task-id="7" resource-id="2" function="Default:3" responsible="true" load="100"/>
+        <allocation task-id="9" resource-id="2" function="Default:3" responsible="true" load="100"/>
+        <allocation task-id="13" resource-id="2" function="Default:3" responsible="true" load="100"/>
+        <allocation task-id="14" resource-id="2" function="Default:3" responsible="true" load="100"/>
+    </allocations>
+    <vacations/>
+    <previous/>
+    <roles roleset-name="Default">
+        <role id="1" name="Recherche &amp; Documentation (Hidaya)"/>
+        <role id="2" name="Speed Layer &amp; Kafka (Fatima)"/>
+        <role id="3" name="Batch Layer &amp; Tests (Hanae)"/>
+    </roles>
+</project>

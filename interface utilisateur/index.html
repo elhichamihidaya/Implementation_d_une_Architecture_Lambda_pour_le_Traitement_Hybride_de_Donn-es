@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RiskLambda - Scoring de Crédit & Temps Réel</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    
+    <!-- Header principal -->
+    <header class="main-header no-print">
+        <div class="logo-area">
+            <div class="logo-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <span class="logo-text">Risk<span class="highlight">Lambda</span></span>
+        </div>
+        
+        <nav class="main-nav">
+            <button class="nav-tab active" data-tab="dashboard">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                Tableau de Bord
+            </button>
+            <button class="nav-tab" data-tab="slides">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V9l7 4-7 4Z"/></svg>
+                Présentation & Carrousel
+            </button>
+        </nav>
+        
+        <div class="system-status">
+            <span class="status-indicator live"></span>
+            <span class="status-text">Services Actifs</span>
+        </div>
+    </header>
+
+    <!-- Conteneur principal -->
+    <main class="content-container">
+        
+        <!-- ================= TAB: DASHBOARD ================= -->
+        <section id="dashboard-tab" class="tab-content active no-print">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Monitoring Lambda Architecture</h1>
+                    <p class="subtitle">Supervision du scoring crédit batch et de l'analyse des transactions en temps réel</p>
+                </div>
+                <div class="date-badge">
+                    <span id="current-time">14 Juin 2026</span>
+                </div>
+            </div>
+
+            <!-- Cartes KPIs -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <h3>Clients Traités</h3>
+                        <div class="kpi-value" id="kpi-clients">5</div>
+                        <p class="kpi-desc">Données de l'HDFS</p>
+                    </div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <h3>Sécurité Risque</h3>
+                        <div class="kpi-value" id="kpi-risk-ratio">60%</div>
+                        <p class="kpi-desc">Risque Faible (Batch)</p>
+                    </div>
+                </div>
+
+                <div class="kpi-card danger" id="kpi-alert-card">
+                    <div class="kpi-icon red">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <h3>Alertes Temps Réel</h3>
+                        <div class="kpi-value" id="kpi-alerts">0</div>
+                        <p class="kpi-desc">Transactions > 10,000€</p>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <h3>Vitesse Débit</h3>
+                        <div class="kpi-value" id="kpi-speed">Inactif</div>
+                        <p class="kpi-desc">Kafka Ingestion</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille Principale Dashboard -->
+            <div class="dashboard-grid">
+                
+                <!-- BLOC GAUCHE: COUCHE BATCH -->
+                <div class="grid-col card glass-panel">
+                    <div class="card-header">
+                        <h2>
+                            <span class="step-num">1</span>
+                            Batch Layer <span class="tech-badge">Apache Spark</span>
+                        </h2>
+                        <button class="btn btn-primary" id="btn-run-spark">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            Lancer Job Spark
+                        </button>
+                    </div>
+                    
+                    <p class="section-desc">Calcul distribué du score de risque sur le dataset historique complet stocké dans HDFS. Formule: <code>Score = Revenu - Prêt</code>.</p>
+
+                    <!-- Console de log Spark -->
+                    <div class="console-box">
+                        <div class="console-header">
+                            <span>console_spark_output.log</span>
+                            <span class="dot-buttons"><span></span><span></span><span></span></span>
+                        </div>
+                        <div class="console-body" id="spark-console">
+                            <div class="log-line text-muted">// En attente du démarrage du job Batch Spark...</div>
+                        </div>
+                    </div>
+
+                    <!-- Tableau des Scores de Crédit -->
+                    <div class="table-container">
+                        <table class="data-table" id="scores-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Revenu (Annuel)</th>
+                                    <th>Prêt demandé</th>
+                                    <th>Score de Risque</th>
+                                    <th>Statut Risque</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Les lignes seront insérées dynamiquement par app.js -->
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted">Exécutez le job Spark pour charger les scores de crédit.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- BLOC DROITE: COUCHE STREAMING -->
+                <div class="grid-col card glass-panel">
+                    <div class="card-header">
+                        <h2>
+                            <span class="step-num">2</span>
+                            Speed Layer <span class="tech-badge streaming">Apache Kafka</span>
+                        </h2>
+                        <button class="btn btn-secondary" id="btn-toggle-kafka">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            Activer le Flux Kafka
+                        </button>
+                    </div>
+                    
+                    <p class="section-desc">Ingestion en temps réel des transactions. Tout montant supérieur à <strong>10 000 €</strong> déclenche une alerte de fraude/risque immédiate.</p>
+
+                    <!-- Console Kafka / Spark Streaming -->
+                    <div class="console-box">
+                        <div class="console-header">
+                            <span>kafka_stream_broker.stdout</span>
+                            <span class="dot-buttons"><span></span><span></span><span></span></span>
+                        </div>
+                        <div class="console-body" id="kafka-console">
+                            <div class="log-line text-muted">// Flux Kafka inactif. En attente du démarrage du stream...</div>
+                        </div>
+                    </div>
+
+                    <!-- Section des alertes temps réel -->
+                    <div class="alerts-container">
+                        <h3 class="alerts-title">Alertes de Risque Élevé Détectées</h3>
+                        <div class="alerts-list" id="alerts-list">
+                            <div class="alert-empty">Aucune alerte pour l'instant. Transactions sous surveillance.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION BAS: COUCHE SERVING / INTERACTION -->
+            <div class="serving-section card glass-panel">
+                <div class="card-header">
+                    <h2>
+                        <span class="step-num">3</span>
+                        Serving Layer & Unified Query <span class="tech-badge serving">MySQL / API REST</span>
+                    </h2>
+                </div>
+                <p class="section-desc">La couche Serving unifie la vue Batch (Calcul de risque à froid) et la vue Speed (Activité temps réel) pour donner une décision instantanée de crédit.</p>
+                
+                <div class="query-area">
+                    <div class="search-box">
+                        <input type="text" id="search-client-id" placeholder="Entrez un ID Client (ex: 1, 2, 3...) ou Nom">
+                        <button class="btn btn-accent" id="btn-search-client">Rechercher</button>
+                    </div>
+                    
+                    <div class="query-result" id="query-result-panel">
+                        <div class="result-placeholder">
+                            Saisissez un ID client ci-dessus pour fusionner les couches Batch & Speed.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: SLIDES ================= -->
+        <section id="slides-tab" class="tab-content">
+            
+            <!-- Contrôles du diaporama (Cachés lors de l'impression) -->
+            <div class="slides-controls no-print">
+                <button class="btn btn-outline" id="btn-prev-slide">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                    Précédent
+                </button>
+                
+                <div class="slide-indicators" id="slide-indicators">
+                    <!-- Généré par JS -->
+                </div>
+                
+                <button class="btn btn-outline" id="btn-next-slide">
+                    Suivant
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="btn-print-pdf" title="Ouvre le dialogue d'impression configuré pour enregistrer un fichier PDF parfait pour LinkedIn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                        Exporter en PDF (LinkedIn)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conteneur des diapositives -->
+            <div class="slides-viewport" id="slides-viewport">
+                
+                <!-- SLIDE 1: Page de Garde -->
+                <div class="slide active" id="slide-1" data-slide-index="0">
+                    <div class="slide-layout cover">
+                        <div class="university-banner">
+                            <div class="univ-info">
+                                <h3>UNIVERSITÉ ABDELMALEK ESSAÂDI</h3>
+                                <p>École Nationale des Sciences Appliquées - ENSA Al Hoceima</p>
+                                <p class="highlight-filiere">Filière Ingénierie des Données (ID)</p>
+                            </div>
+                            <div class="decor-line"></div>
+                        </div>
+
+                        <div class="cover-content">
+                            <span class="project-tag">Projet d'Architecture de Données</span>
+                            <h1 class="slide-main-title">Implémentation d’une Architecture Lambda pour le Traitement Hybride de Données</h1>
+                            <p class="slide-subtitle">Scoring de risque de crédit en modes Batch et Streaming temps réel</p>
+                        </div>
+                        
+                        <div class="authors-section">
+                            <div class="author-block">
+                                <span class="label">Réalisé par :</span>
+                                <ul>
+                                    <li><strong>Hidaya El Hichami</strong></li>
+                                    <li><strong>Fatima Zahrae El Ouarghi</strong></li>
+                                    <li><strong>Hanae Jalloul</strong></li>
+                                </ul>
+                            </div>
+                            <div class="supervisor-block">
+                                <span class="label">Encadré par :</span>
+                                <p class="supervisor-name">Pr. Redouan ABAKOUY</p>
+                                <span class="academic-year">Année Universitaire : 2025 – 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: Contexte & Problématique -->
+                <div class="slide" id="slide-2" data-slide-index="1">
+                    <div class="slide-layout standard">
+                        <div class="slide-header">
+                            <span class="slide-number">02</span>
+                            <h2>Contexte & Problématique</h2>
+                        </div>
+                        <div class="slide-grid-2">
+                            <div class="slide-content-block">
+                                <h3>Le Besoin Métier : Risque Crédit</h3>
+                                <p>Dans le secteur bancaire, la gestion des risques exige une évaluation continue de la solvabilité des clients afin de limiter les défauts de paiement.</p>
+                                
+                                <h4 class="mt-4">Les limites des approches classiques :</h4>
+                                <ul>
+                                    <li><strong>Lenteur d'exécution</strong> : Les calculs de scores à froid (batch) peuvent prendre des heures sur des millions de profils historiques.</li>
+                                    <li><strong>Manque de réactivité</strong> : Si un client à haut risque effectue plusieurs transactions financières frauduleuses ou massives en quelques minutes, le système batch classique ne le détectera que le lendemain.</li>
+                                </ul>
+                            </div>
+                            <div class="slide-visual-block bg-glass-card">
+                                <div class="alert-box-warning">
+                                    <div class="alert-icon">⚠️</div>
+                                    <div class="alert-text">
+                                        <strong>Le Défi :</strong> Concilier la précision des calculs historiques massifs avec la réactivité immédiate à la seconde face aux comportements suspects.
+                                    </div>
+                                </div>
+                                <div class="stat-large-box mt-4">
+                                    <div class="stat-num text-gradient-red">>10 000€</div>
+                                    <div class="stat-label">Détection de transactions suspectes immédiate exigée</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3: L'Architecture Lambda -->
+                <div class="slide" id="slide-3" data-slide-index="2">
+                    <div class="slide-layout standard">
+                        <div class="slide-header">
+                            <span class="slide-number">03</span>
+                            <h2>L'Architecture Lambda Globale</h2>
+                        </div>
+                        <div class="slide-content">
+                            <p class="text-center mb-4">Une architecture hybride qui divise le traitement en deux couches parallèles pour réunir le meilleur des deux mondes.</p>
+                            
+                            <!-- Diagramme SVG Interactif de l'architecture -->
+                            <div class="arch-diagram-wrapper">
+                                <svg class="arch-diagram" viewBox="0 0 800 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Source de données -->
+                                    <rect x="20" y="140" width="110" height="70" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+                                    <text x="75" y="170" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Flux de Données</text>
+                                    <text x="75" y="190" fill="#94a3b8" font-size="10" text-anchor="middle">Transactions & Infos</text>
+
+                                    <!-- Ingestion -->
+                                    <path d="M130 175H170" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 4"/>
+                                    <polygon points="170,175 162,171 162,179" fill="#3b82f6"/>
+                                    
+                                    <!-- Kafka Broker -->
+                                    <rect x="170" y="130" width="80" height="90" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+                                    <text x="210" y="165" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Apache</text>
+                                    <text x="210" y="180" fill="#f59e0b" font-size="13" font-weight="bold" text-anchor="middle">Kafka</text>
+                                    <text x="210" y="195" fill="#94a3b8" font-size="9" text-anchor="middle">(Ingestion)</text>
+
+                                    <!-- Flèches de distribution -->
+                                    <!-- Vers Batch (Haut) -->
+                                    <path d="M250 160 C 290 120, 290 65, 330 65" stroke="#38bdf8" stroke-width="2"/>
+                                    <polygon points="330,65 322,61 322,69" fill="#38bdf8"/>
+                                    
+                                    <!-- Vers Speed (Bas) -->
+                                    <path d="M250 190 C 290 230, 290 285, 330 285" stroke="#ec4899" stroke-width="2"/>
+                                    <polygon points="330,285 322,281 322,289" fill="#ec4899"/>
+
+                                    <!-- Batch Layer (Haut) -->
+                                    <rect x="330" y="25" width="160" height="80" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                                    <text x="410" y="48" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">BATCH LAYER (Froid)</text>
+                                    <text x="410" y="65" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Hadoop HDFS / Spark</text>
+                                    <text x="410" y="82" fill="#94a3b8" font-size="9" text-anchor="middle">Scores de Risque Historiques</text>
+
+                                    <!-- Speed Layer (Bas) -->
+                                    <rect x="330" y="245" width="160" height="80" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="2"/>
+                                    <text x="410" y="268" fill="#ec4899" font-size="11" font-weight="bold" text-anchor="middle">SPEED LAYER (Temps Réel)</text>
+                                    <text x="410" y="285" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Spark Streaming</text>
+                                    <text x="410" y="302" fill="#94a3b8" font-size="9" text-anchor="middle">Détection Directe > 10K€</text>
+
+                                    <!-- Connexions vers Serving Layer -->
+                                    <!-- De Batch -->
+                                    <path d="M490 65 C 530 65, 530 150, 560 160" stroke="#38bdf8" stroke-width="2"/>
+                                    <!-- De Speed -->
+                                    <path d="M490 285 C 530 285, 530 200, 560 190" stroke="#ec4899" stroke-width="2"/>
+
+                                    <!-- Serving Layer -->
+                                    <rect x="560" y="130" width="110" height="90" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                                    <text x="615" y="160" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">SERVING LAYER</text>
+                                    <text x="615" y="178" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">MySQL / API REST</text>
+                                    <text x="615" y="195" fill="#94a3b8" font-size="9" text-anchor="middle">Vue Unifiée Récupérée</text>
+
+                                    <!-- Vers Dashboard -->
+                                    <path d="M670 175H710" stroke="#10b981" stroke-width="2"/>
+                                    <polygon points="710,175 702,171 702,179" fill="#10b981"/>
+
+                                    <!-- UI/Dashboard -->
+                                    <rect x="710" y="140" width="80" height="70" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+                                    <text x="750" y="170" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Dashboard</text>
+                                    <text x="750" y="190" fill="#8b5cf6" font-size="10" font-weight="bold" text-anchor="middle">RiskLambda</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: Couche Batch -->
+                <div class="slide" id="slide-4" data-slide-index="3">
+                    <div class="slide-layout standard">
+                        <div class="slide-header">
+                            <span class="slide-number">04</span>
+                            <h2>La Couche Batch : Calcul Profond</h2>
+                        </div>
+                        <div class="slide-grid-2">
+                            <div class="slide-content-block">
+                                <h3>Hadoop HDFS & Apache Spark</h3>
+                                <p>Cette couche stocke l'intégralité des données historiques et effectue des calculs périodiques pour une exactitude maximale.</p>
+                                
+                                <h4 class="mt-4">Processus MapReduce Spark :</h4>
+                                <ol>
+                                    <li><strong>Chargement</strong> : Importation des fichiers volumineux (ex: <code>clients.csv</code>) stockés dans HDFS.</li>
+                                    <li><strong>Transformation Map</strong> : Extraction des paires clés/valeurs <code>(client_id, (revenue, loan))</code> et filtrage.</li>
+                                    <li><strong>Agrégation Reduce</strong> : Fusion des revenus et dettes globales de chaque client.</li>
+                                    <li><strong>Score Risque</strong> : Calcul final de la formule :
+                                        <div class="formula-box">Score = Revenu - Prêt</div>
+                                    </li>
+                                    <li><strong>Serving Layer</strong> : Export des scores finaux au format Parquet optimisé.</li>
+                                </ol>
+                            </div>
+                            <div class="slide-visual-block bg-glass-card">
+                                <h3>Résultats Classifiés</h3>
+                                <p class="small text-muted mb-3">Classification des risques calculés dans le job Spark :</p>
+                                <div class="mini-score-table">
+                                    <div class="row header">
+                                        <span>Client</span><span>Score</span><span>Risque</span>
+                                    </div>
+                                    <div class="row">
+                                        <span>Client 1</span><span>+ 3 000</span><span class="badge badge-green">FAIBLE</span>
+                                    </div>
+                                    <div class="row">
+                                        <span>Client 2</span><span>- 8 000</span><span class="badge badge-red">ÉLEVÉ</span>
+                                    </div>
+                                    <div class="row">
+                                        <span>Client 3</span><span>+ 6 000</span><span class="badge badge-green">FAIBLE</span>
+                                    </div>
+                                    <div class="row">
+                                        <span>Client 4</span><span>- 5 000</span><span class="badge badge-red">ÉLEVÉ</span>
+                                    </div>
+                                    <div class="row">
+                                        <span>Client 5</span><span>+ 9 500</span><span class="badge badge-green">FAIBLE</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5: Couche Speed -->
+                <div class="slide" id="slide-5" data-slide-index="4">
+                    <div class="slide-layout standard">
+                        <div class="slide-header">
+                            <span class="slide-number">05</span>
+                            <h2>La Couche Speed : Temps Réel</h2>
+                        </div>
+                        <div class="slide-grid-2">
+                            <div class="slide-content-block">
+                                <h3>Apache Kafka & Spark Streaming</h3>
+                                <p>La Speed Layer comble la latence de la Batch Layer en traitant les événements au fur et à mesure qu'ils surviennent.</p>
+                                
+                                <h4 class="mt-4">Mécanique du Flux :</h4>
+                                <ul>
+                                    <li><strong>Producteur Kafka</strong> : Publie chaque transaction financière d'un client dans un topic Kafka en temps réel.</li>
+                                    <li><strong>Spark Streaming</strong> : Consomme le topic par micro-batchs à très faible latence (< 1 seconde).</li>
+                                    <li><strong>Règle de Risque Immédiate</strong> :
+                                        <pre class="code-snippet">
+if transaction['montant'] > 10000:
+    trigger_alert(client, alert="Montant élevé")</pre>
+                                    </li>
+                                    <li><strong>Sauvegarde</strong> : Envoi de l'alerte à la Serving Layer et affichage dynamique sur le tableau de bord.</li>
+                                </ul>
+                            </div>
+                            <div class="slide-visual-block bg-glass-card center-content">
+                                <div class="stream-pulse-container">
+                                    <div class="pulse-ring"></div>
+                                    <div class="pulse-ring delay-1"></div>
+                                    <div class="stream-icon">⚡</div>
+                                </div>
+                                <h3 class="mt-4">Ingestion & Détection</h3>
+                                <p class="text-center text-muted small">Analyse continue des flux sans stockage persistant à ce stade pour garantir une latence minimale.</p>
+                                
+                                <div class="alert-mock mt-3">
+                                    <span class="blink">🚨</span> ALERTE : Client 2 - 20 000€ (Montant élevé détecté)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 6: Couche Serving -->
+                <div class="slide" id="slide-6" data-slide-index="5">
+                    <div class="slide-layout standard">
+                        <div class="slide-header">
+                            <span class="slide-number">06</span>
+                            <h2>La Couche Serving & Technologies</h2>
+                        </div>
+                        <div class="slide-grid-2">
+                            <div class="slide-content-block">
+                                <h3>Centralisation et Requêtes Unifiées</h3>
+                                <p>La serving layer permet d'interroger la fusion des deux couches précédentes afin d'obtenir le score de risque consolidé d'un client.</p>
+                                
+                                <h4 class="mt-4">Technologies utilisées :</h4>
+                                <ul>
+                                    <li><strong>Stockage Hybride</strong> : Base de données MySQL/PostgreSQL pour les scores stables et la table des alertes récentes.</li>
+                                    <li><strong>Rest API / Services</strong> : Fournit les endpoints pour alimenter l'interface.</li>
+                                    <li><strong>Visualisation Power BI</strong> : Tableau de bord pour les analystes financiers de la banque.</li>
+                                    <li><strong>Interface Web interactive (HTML/CSS/JS)</strong> : Tableau de bord en direct permettant de piloter les deux couches de l'architecture Lambda.</li>
+                                </ul>
+                            </div>
+                            <div class="slide-visual-block bg-glass-card">
+                                <h3>Technologies Clés du Projet</h3>
+                                <div class="tech-icons-grid">
+                                    <div class="tech-item"><span class="tech-logo spark">Spark</span><span class="tech-name">Apache Spark</span></div>
+                                    <div class="tech-item"><span class="tech-logo kafka">Kafka</span><span class="tech-name">Apache Kafka</span></div>
+                                    <div class="tech-item"><span class="tech-logo hadoop">Hadoop</span><span class="tech-name">Hadoop HDFS</span></div>
+                                    <div class="tech-item"><span class="tech-logo python">Python</span><span class="tech-name">Python Layer</span></div>
+                                    <div class="tech-item"><span class="tech-logo db">SQL</span><span class="tech-name">MySQL / Postgres</span></div>
+                                    <div class="tech-item"><span class="tech-logo web">Web</span><span class="tech-name">Dashboard UI</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 7: Cahier de Recettes & Validation -->
+                <div class="slide" id="slide-7" data-slide-index="6">
+                    <div class="slide-layout standard">
+                        <div class="slide-header">
+                            <span class="slide-number">07</span>
+                            <h2>Cahier de Recettes & Conclusion</h2>
+                        </div>
+                        <div class="slide-content">
+                            <p class="mb-4">Le système a été validé selon plusieurs cas de test pour garantir le bon fonctionnement hybride.</p>
+                            
+                            <div class="table-container">
+                                <table class="slide-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Type de Test</th>
+                                            <th>Entrée (Scénario)</th>
+                                            <th>Résultat Attendu</th>
+                                            <th>Statut</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Calcul Batch</strong></td>
+                                            <td>Données historiques clients (HDFS)</td>
+                                            <td>Score de risque précis calculé (Revenu - Prêt)</td>
+                                            <td><span class="badge badge-green">VALIDE (OK)</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Détection Speed</strong></td>
+                                            <td>Transaction suspecte (>10,000€) via Kafka</td>
+                                            <td>Alerte de risque immédiate déclenchée en direct</td>
+                                            <td><span class="badge badge-green">VALIDE (OK)</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Intégration Serving</strong></td>
+                                            <td>Requête de décision crédit client</td>
+                                            <td>Fusion des données batch et alertes en direct</td>
+                                            <td><span class="badge badge-green">VALIDE (OK)</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Performances</strong></td>
+                                            <td>Simulations de charges et latence de stream</td>
+                                            <td>Traitement sous la seconde en flux continu</td>
+                                            <td><span class="badge badge-green">VALIDE (OK)</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="conclusion-box mt-4">
+                                <strong>Conclusion :</strong> L'architecture Lambda démontre sa robustesse pour concilier le traitement analytique lourd sur de grands volumes historiques avec une réactivité instantanée face aux transactions bancaires sensibles.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Script JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
